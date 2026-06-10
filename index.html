@@ -158,8 +158,14 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px;
 .vcard__spec { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--slate); }
 .vcard__spec svg { flex-shrink: 0; color: var(--slate-light); }
 .vcard__divider { height: 1px; background: var(--border); margin: 14px 0; }
-.vcard__actions { display: flex; gap: 8px; }
-.vcard__actions .btn { flex: 1; padding: 11px 12px; font-size: 13px; }
+.vcard__actions { display: flex; flex-direction: column; gap: 8px; }
+.vcard__actions-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+.vcard__actions-top .btn--ghost { background: none; border: none; color: var(--slate); font-size: 12px; font-weight: 600; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
+.vcard__actions-top .btn--ghost:hover { color: var(--obsidian); }
+.vcard__actions-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.vcard__actions-bottom .btn { padding: 11px 10px; font-size: 13px; }
+.btn--book { background: var(--obsidian); color: var(--white); }
+.btn--book:hover { background: #1a2035; transform: translateY(-1px); }
 
 /* ===== WHY US ===== */
 .why-section { background: var(--off-white); padding: 48px 0; }
@@ -263,6 +269,51 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px;
 .modal__actions { display: flex; flex-direction: column; gap: 10px; }
 .modal__actions a { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 15px; border-radius: var(--radius-sm); font-size: 16px; font-weight: 700; }
 
+/* ===== BOOKING MODAL ===== */
+.booking-modal { background: var(--white); border-radius: 20px 20px 0 0; width: 100%; max-height: 92vh; overflow-y: auto; padding: 0 0 32px; animation: slideUp .35s ease; }
+.booking-step { display: none; }
+.booking-step.active { display: block; }
+.booking-header { padding: 20px 20px 16px; border-bottom: 1px solid var(--border); }
+.booking-header h3 { font-family: var(--font-display); font-size: 20px; font-weight: 800; }
+.booking-header p { font-size: 13px; color: var(--slate); margin-top: 4px; }
+.booking-vehicle-tag { display: flex; align-items: center; gap: 10px; background: var(--off-white); border-radius: var(--radius-sm); padding: 10px 14px; margin: 16px 20px 0; }
+.booking-vehicle-tag img { width: 52px; height: 36px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+.booking-vehicle-tag-name { font-weight: 700; font-size: 14px; color: var(--obsidian); }
+.booking-vehicle-tag-price { font-size: 12px; color: var(--red); font-weight: 600; }
+.booking-body { padding: 20px; }
+.booking-dates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+.date-pill { padding: 10px 6px; border: 2px solid var(--border); border-radius: var(--radius-sm); text-align: center; cursor: pointer; transition: all .2s; user-select: none; }
+.date-pill:hover { border-color: var(--obsidian); }
+.date-pill.selected { border-color: var(--red); background: rgba(232,0,29,.06); }
+.date-pill__day { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--slate); }
+.date-pill__date { font-family: var(--font-display); font-size: 22px; font-weight: 800; color: var(--obsidian); line-height: 1.1; }
+.date-pill__month { font-size: 11px; color: var(--slate); }
+.date-pill.selected .date-pill__date { color: var(--red); }
+.time-slots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 20px; }
+.time-slot { padding: 11px; border: 2px solid var(--border); border-radius: var(--radius-sm); text-align: center; font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s; color: var(--slate); user-select: none; }
+.time-slot:hover { border-color: var(--obsidian); color: var(--obsidian); }
+.time-slot.selected { border-color: var(--red); background: rgba(232,0,29,.06); color: var(--red); }
+.time-slot.unavailable { opacity: .4; cursor: not-allowed; text-decoration: line-through; }
+.booking-form-group { margin-bottom: 14px; }
+.booking-form-group label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--slate); margin-bottom: 5px; }
+.booking-form-group input { width: 100%; padding: 12px 14px; border: 2px solid var(--border); border-radius: var(--radius-sm); font-size: 15px; font-family: var(--font-body); color: var(--obsidian); transition: border-color .2s; }
+.booking-form-group input:focus { outline: none; border-color: var(--red); }
+.booking-nav { display: flex; gap: 10px; margin-top: 8px; }
+.booking-nav .btn { flex: 1; padding: 14px; font-size: 15px; }
+.booking-summary { background: var(--off-white); border-radius: var(--radius-sm); padding: 16px; margin-bottom: 20px; }
+.booking-summary-row { display: flex; justify-content: space-between; font-size: 14px; padding: 5px 0; border-bottom: 1px solid var(--border); }
+.booking-summary-row:last-child { border: none; }
+.booking-summary-row span:first-child { color: var(--slate); }
+.booking-summary-row span:last-child { font-weight: 600; color: var(--obsidian); }
+.booking-success { text-align: center; padding: 32px 20px; }
+.booking-success__icon { width: 64px; height: 64px; background: #E6FAF0; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 28px; }
+.booking-success h3 { font-family: var(--font-display); font-size: 26px; font-weight: 800; margin-bottom: 8px; }
+.booking-success p { color: var(--slate); font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
+.step-indicator { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 14px 20px 0; }
+.step-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); transition: background .3s; }
+.step-dot.active { background: var(--red); width: 20px; border-radius: 4px; }
+.step-dot.done { background: #1A8B4A; }
+
 /* ===== TOAST ===== */
 .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--obsidian); color: var(--white); padding: 12px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; opacity: 0; transition: all .3s; z-index: 400; white-space: nowrap; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -276,6 +327,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px;
   .footer__top { grid-template-columns: repeat(2, 1fr); }
   .modal-overlay { align-items: center; padding: 20px; }
   .modal { border-radius: 20px; max-width: 520px; }
+  .booking-modal { border-radius: 20px; max-width: 480px; }
 }
 
 /* ===== DESKTOP (900px+) ===== */
@@ -715,10 +767,90 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px;
           <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           Inquire on WhatsApp
         </a>
-        <a href="tel:+254791272923" style="background:var(--obsidian);color:#fff;border-radius:8px;">
-          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+        <button id="modalBookBtn" onclick="" style="background:var(--obsidian);color:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;padding:15px;font-size:16px;font-weight:700;width:100%;border:none;cursor:pointer;">
+          📅 Book a Viewing
+        </button>
+        <a href="tel:+254791272923" style="background:var(--off-white);color:var(--obsidian);border-radius:8px;font-size:14px;">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
           Call 0791 272 923
         </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BOOKING MODAL ===== -->
+<div class="modal-overlay" id="bookingOverlay" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+  <div class="booking-modal" id="bookingModal">
+    <div class="modal__handle" aria-hidden="true"></div>
+    <div class="step-indicator" id="stepIndicator">
+      <div class="step-dot active" id="dot1"></div>
+      <div class="step-dot" id="dot2"></div>
+      <div class="step-dot" id="dot3"></div>
+    </div>
+    <div class="booking-vehicle-tag" id="bookingVehicleTag">
+      <img id="bookingVehicleImg" src="" alt="" width="52" height="36">
+      <div>
+        <div class="booking-vehicle-tag-name" id="bookingVehicleName"></div>
+        <div class="booking-vehicle-tag-price" id="bookingVehiclePrice"></div>
+      </div>
+    </div>
+    <!-- Step 1: Pick date -->
+    <div class="booking-step active" id="bookStep1">
+      <div class="booking-header"><h3 id="bookingTitle">Book a Viewing</h3><p>Pick a date that works for you</p></div>
+      <div class="booking-body">
+        <div class="booking-dates" id="bookingDates"></div>
+        <div class="booking-nav">
+          <button class="btn btn--outline" onclick="closeBooking()">Cancel</button>
+          <button class="btn btn--primary" onclick="bookingNext(1)">Choose Time →</button>
+        </div>
+      </div>
+    </div>
+    <!-- Step 2: Pick time -->
+    <div class="booking-step" id="bookStep2">
+      <div class="booking-header"><h3>Choose a Time</h3><p id="bookingDateDisplay">Selected date</p></div>
+      <div class="booking-body">
+        <div class="time-slots" id="timeSlots">
+          <div class="time-slot" data-time="9:00 AM">9:00 AM</div>
+          <div class="time-slot" data-time="10:30 AM">10:30 AM</div>
+          <div class="time-slot" data-time="12:00 PM">12:00 PM</div>
+          <div class="time-slot" data-time="2:00 PM">2:00 PM</div>
+          <div class="time-slot unavailable" data-time="3:30 PM">3:30 PM</div>
+          <div class="time-slot" data-time="5:00 PM">5:00 PM</div>
+        </div>
+        <div class="booking-nav">
+          <button class="btn btn--outline" onclick="bookingBack(2)">← Back</button>
+          <button class="btn btn--primary" onclick="bookingNext(2)">Your Details →</button>
+        </div>
+      </div>
+    </div>
+    <!-- Step 3: Contact -->
+    <div class="booking-step" id="bookStep3">
+      <div class="booking-header"><h3>Your Details</h3><p>We'll confirm your booking by phone or WhatsApp</p></div>
+      <div class="booking-body">
+        <div class="booking-summary" id="bookingSummary"></div>
+        <div class="booking-form-group">
+          <label for="bName">Full Name</label>
+          <input type="text" id="bName" placeholder="John Kamau" autocomplete="name">
+        </div>
+        <div class="booking-form-group">
+          <label for="bPhone">Phone / WhatsApp</label>
+          <input type="tel" id="bPhone" placeholder="07XX XXX XXX" autocomplete="tel">
+        </div>
+        <div class="booking-nav">
+          <button class="btn btn--outline" onclick="bookingBack(3)">← Back</button>
+          <button class="btn btn--primary" onclick="bookingSubmit()">Confirm Booking ✓</button>
+        </div>
+      </div>
+    </div>
+    <!-- Success -->
+    <div class="booking-step" id="bookStepSuccess">
+      <div class="booking-success">
+        <div class="booking-success__icon">📅</div>
+        <h3>Viewing Booked!</h3>
+        <p id="bookingSuccessMsg">We'll confirm your appointment on WhatsApp or by phone. See you soon!</p>
+        <a id="bookingWaConfirm" href="#" target="_blank" rel="noopener" class="btn btn--wa" style="width:100%;justify-content:center;margin-bottom:10px;">💬 Get WhatsApp Confirmation</a>
+        <button class="btn btn--outline" onclick="closeBooking()" style="width:100%;">Done</button>
       </div>
     </div>
   </div>
@@ -850,8 +982,14 @@ function renderCards(list) {
         </div>
         <div class="vcard__divider"></div>
         <div class="vcard__actions">
-          <button class="btn btn--outline" onclick="openModal(${v.id})" style="font-size:13px">View Details</button>
-          <a href="https://wa.me/254791272923?text=Hello!%20I%27m%20interested%20in%20the%20${encodeURIComponent(v.makeName+' '+v.model+' '+v.year)}" target="_blank" rel="noopener" class="btn btn--wa" style="font-size:13px;text-decoration:none;">💬 Inquire</a>
+          <div class="vcard__actions-top">
+            <button class="btn--ghost" onclick="openModal(${v.id})">View full details →</button>
+            <span class="badge badge--verified" style="font-size:10px;">✔ Verified</span>
+          </div>
+          <div class="vcard__actions-bottom">
+            <a href="https://wa.me/254791272923?text=Hello!%20I%27m%20interested%20in%20the%20${encodeURIComponent(v.makeName+' '+v.model+' '+v.year)}" target="_blank" rel="noopener" class="btn btn--wa" style="text-decoration:none;">💬 WhatsApp</a>
+            <button class="btn btn--book" onclick="openBooking(${v.id})">📅 Book Viewing</button>
+          </div>
         </div>
       </div>
     </article>
@@ -988,6 +1126,129 @@ function submitInquiry() {
   const msg = document.getElementById('fMsg').value;
   const wa = `https://wa.me/254791272923?text=${encodeURIComponent(`Hello Denno Auto Hub!\nName: ${name}\nPhone: ${phone}\nVehicle: ${vehicle || 'TBD'}\nMessage: ${msg || 'Interested in a vehicle'}`)}`;
   setTimeout(() => { window.open(wa, '_blank'); }, 800);
+}
+
+// ===== BOOKING =====
+let bookingState = { vehicleId: null, selectedDate: null, selectedTime: null };
+
+function openBooking(id) {
+  const v = vehicles.find(x => x.id === id);
+  if (!v) return;
+  bookingState = { vehicleId: id, selectedDate: null, selectedTime: null };
+  // Populate vehicle tag
+  document.getElementById('bookingVehicleImg').src = v.img;
+  document.getElementById('bookingVehicleImg').alt = v.makeName + ' ' + v.model;
+  document.getElementById('bookingVehicleName').textContent = v.makeName + ' ' + v.model + ' ' + v.year;
+  document.getElementById('bookingVehiclePrice').textContent = fmt(v.price);
+  // Build next 6 available dates (skip Sundays)
+  const dates = [];
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  while (dates.length < 6) {
+    if (d.getDay() !== 0) dates.push(new Date(d));
+    d.setDate(d.getDate() + 1);
+  }
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('bookingDates').innerHTML = dates.map((dt, i) => `
+    <div class="date-pill${i === 0 ? ' selected' : ''}" data-date="${dt.toDateString()}">
+      <div class="date-pill__day">${days[dt.getDay()]}</div>
+      <div class="date-pill__date">${dt.getDate()}</div>
+      <div class="date-pill__month">${months[dt.getMonth()]}</div>
+    </div>
+  `).join('');
+  bookingState.selectedDate = dates[0].toDateString();
+  // Date pill click
+  document.getElementById('bookingDates').addEventListener('click', e => {
+    const pill = e.target.closest('.date-pill');
+    if (!pill) return;
+    document.querySelectorAll('.date-pill').forEach(p => p.classList.remove('selected'));
+    pill.classList.add('selected');
+    bookingState.selectedDate = pill.dataset.date;
+  });
+  // Time slot click
+  document.getElementById('timeSlots').addEventListener('click', e => {
+    const slot = e.target.closest('.time-slot');
+    if (!slot || slot.classList.contains('unavailable')) return;
+    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+    slot.classList.add('selected');
+    bookingState.selectedTime = slot.dataset.time;
+  });
+  setBookingStep(1);
+  document.getElementById('bookingOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeBooking() {
+  document.getElementById('bookingOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+  // Reset steps
+  setTimeout(() => { setBookingStep(1); document.getElementById('bName').value = ''; document.getElementById('bPhone').value = ''; }, 400);
+}
+
+function setBookingStep(n) {
+  ['bookStep1','bookStep2','bookStep3','bookStepSuccess'].forEach((id, i) => {
+    document.getElementById(id).classList.toggle('active', i === n - 1 || (n === 4 && i === 3));
+  });
+  // Update step dots
+  [1,2,3].forEach(i => {
+    const dot = document.getElementById('dot' + i);
+    dot.classList.remove('active','done');
+    if (i < n && n <= 3) dot.classList.add('done');
+    else if (i === n && n <= 3) dot.classList.add('active');
+  });
+  // Show/hide step indicator and vehicle tag
+  const showChrome = n <= 3;
+  document.getElementById('stepIndicator').style.display = showChrome ? 'flex' : 'none';
+  document.getElementById('bookingVehicleTag').style.display = showChrome ? 'flex' : 'none';
+}
+
+function bookingNext(step) {
+  if (step === 1) {
+    if (!bookingState.selectedDate) { showToast('Please select a date.'); return; }
+    document.getElementById('bookingDateDisplay').textContent = bookingState.selectedDate;
+    bookingState.selectedTime = null;
+    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+    setBookingStep(2);
+  } else if (step === 2) {
+    if (!bookingState.selectedTime) { showToast('Please select a time slot.'); return; }
+    const v = vehicles.find(x => x.id === bookingState.vehicleId);
+    document.getElementById('bookingSummary').innerHTML = [
+      { l: 'Vehicle', v: v.makeName + ' ' + v.model + ' ' + v.year },
+      { l: 'Date', v: bookingState.selectedDate },
+      { l: 'Time', v: bookingState.selectedTime },
+      { l: 'Location', v: 'Denno Auto Hub, Nairobi' }
+    ].map(r => `<div class="booking-summary-row"><span>${r.l}</span><span>${r.v}</span></div>`).join('');
+    setBookingStep(3);
+  }
+}
+
+function bookingBack(step) {
+  setBookingStep(step - 1);
+}
+
+function bookingSubmit() {
+  const name = document.getElementById('bName').value.trim();
+  const phone = document.getElementById('bPhone').value.trim();
+  if (!name || !phone) { showToast('Please enter your name and phone number.'); return; }
+  const v = vehicles.find(x => x.id === bookingState.vehicleId);
+  const msg = `Hello Denno Auto Hub! I'd like to book a viewing.\n\nVehicle: ${v.makeName} ${v.model} ${v.year}\nDate: ${bookingState.selectedDate}\nTime: ${bookingState.selectedTime}\nName: ${name}\nPhone: ${phone}`;
+  document.getElementById('bookingSuccessMsg').textContent = `${name}, your viewing for the ${v.makeName} ${v.model} on ${bookingState.selectedDate} at ${bookingState.selectedTime} is requested. We'll confirm shortly.`;
+  document.getElementById('bookingWaConfirm').href = `https://wa.me/254791272923?text=${encodeURIComponent(msg)}`;
+  setBookingStep(4);
+  setTimeout(() => { window.open(document.getElementById('bookingWaConfirm').href, '_blank'); }, 600);
+}
+
+// Close booking on overlay click
+document.getElementById('bookingOverlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('bookingOverlay')) closeBooking();
+});
+
+// ===== MODAL: wire up Book Viewing button =====
+const _origOpenModal = openModal;
+function openModal(id) {
+  _origOpenModal(id);
+  document.getElementById('modalBookBtn').onclick = () => { closeModal(); openBooking(id); };
 }
 
 // ===== TOAST =====
